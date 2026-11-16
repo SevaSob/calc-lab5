@@ -9,6 +9,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_library(calc_core
     src/error.cpp
     src/token.cpp
+    src/lexer.cpp
     src/calculator.cpp
 )
 
