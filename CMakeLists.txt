@@ -17,3 +17,10 @@ target_include_directories(calc_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 add_executable(calc src/main.cpp)
 target_link_libraries(calc PRIVATE calc_core)
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(lexer_tests tests/test_lexer.cpp)
+    target_link_libraries(lexer_tests PRIVATE calc_core)
+    add_test(NAME lexer_tests COMMAND lexer_tests)
+endif()
