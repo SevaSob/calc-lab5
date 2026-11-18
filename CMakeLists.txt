@@ -10,6 +10,8 @@ add_library(calc_core
     src/error.cpp
     src/token.cpp
     src/lexer.cpp
+    src/ast.cpp
+    src/parser.cpp
     src/calculator.cpp
 )
 
