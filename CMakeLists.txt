@@ -17,8 +17,18 @@ add_library(calc_core
 
 target_include_directories(calc_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
+if(MSVC)
+    target_compile_options(calc_core PRIVATE /W4 /permissive- /utf-8)
+else()
+    target_compile_options(calc_core PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
 add_executable(calc src/main.cpp)
 target_link_libraries(calc PRIVATE calc_core)
+
+if(MSVC)
+    target_compile_options(calc PRIVATE /W4 /permissive- /utf-8)
+endif()
 
 include(CTest)
 if(BUILD_TESTING)
