@@ -35,4 +35,8 @@ if(BUILD_TESTING)
     add_executable(lexer_tests tests/test_lexer.cpp)
     target_link_libraries(lexer_tests PRIVATE calc_core)
     add_test(NAME lexer_tests COMMAND lexer_tests)
+
+    add_executable(calc_tests tests/test_calculator.cpp)
+    target_link_libraries(calc_tests PRIVATE calc_core)
+    add_test(NAME calc_tests COMMAND calc_tests)
 endif()
