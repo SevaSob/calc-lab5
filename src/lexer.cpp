@@ -84,6 +84,9 @@ std::vector<Token> Lexer::tokenize() const {
         case '/':
             tokens.push_back({TokenType::Slash, 0.0, pos++});
             break;
+        case '^':
+            tokens.push_back({TokenType::Caret, 0.0, pos++});
+            break;
         case '(':
             tokens.push_back({TokenType::LParen, 0.0, pos++});
             break;

@@ -44,6 +44,9 @@ double BinaryExpr::evaluate() const {
         }
         result = left / right;
         break;
+    case '^':
+        result = std::pow(left, right);
+        break;
     default:
         throw CalcError(ErrorCode::Syntax,
                         std::string("unknown operator '") + op_ + "'");

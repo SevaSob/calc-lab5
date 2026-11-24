@@ -63,7 +63,16 @@ std::unique_ptr<Expr> Parser::parseUnary() {
     if (match(TokenType::Plus)) {
         return parseUnary();
     }
-    return parsePrimary();
+    return parsePower();
+}
+
+std::unique_ptr<Expr> Parser::parsePower() {
+    auto base = parsePrimary();
+    if (match(TokenType::Caret)) {
+        auto exponent = parseUnary();
+        return std::make_unique<BinaryExpr>('^', std::move(base), std::move(exponent));
+    }
+    return base;
 }
 
 std::unique_ptr<Expr> Parser::parsePrimary() {

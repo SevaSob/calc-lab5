@@ -14,6 +14,8 @@ const char* tokenTypeName(TokenType type) noexcept {
         return "STAR";
     case TokenType::Slash:
         return "SLASH";
+    case TokenType::Caret:
+        return "CARET";
     case TokenType::LParen:
         return "LPAREN";
     case TokenType::RParen:
