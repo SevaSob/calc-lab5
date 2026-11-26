@@ -60,6 +60,14 @@ int main() {
     expectNear("100 / 10 / 5", 2.0);
     expectNear("10 - 3 - 2", 5.0);
     expectNear("+5", 5.0);
+    expectNear("2^3", 8.0);
+    expectNear("2^3^2", 512.0);
+    expectNear("-2^2", -4.0);
+    expectNear("(-2)^2", 4.0);
+    expectNear("2^-3", 0.125);
+    expectNear("9^0.5", 3.0);
+    expectNear("2 * 3^2", 18.0);
+    expectError("9^9999", calc::ErrorCode::Overflow);
 
     expectError("1 / 0", calc::ErrorCode::DivisionByZero);
     expectError("2 +", calc::ErrorCode::Syntax);

@@ -90,6 +90,8 @@ int main() {
                  TokenType::End});
     expectTypes("", {TokenType::End});
     expectTypes("   ", {TokenType::End});
+    expectTypes("2^3", {TokenType::Number, TokenType::Caret, TokenType::Number,
+                 TokenType::End});
 
     expectNumbers("12 .5 1. 3.25", {12.0, 0.5, 1.0, 3.25});
 
