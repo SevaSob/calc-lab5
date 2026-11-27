@@ -13,6 +13,7 @@ add_library(calc_core
     src/ast.cpp
     src/parser.cpp
     src/calculator.cpp
+    src/help.cpp
 )
 
 target_include_directories(calc_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
@@ -39,4 +40,6 @@ if(BUILD_TESTING)
     add_executable(calc_tests tests/test_calculator.cpp)
     target_link_libraries(calc_tests PRIVATE calc_core)
     add_test(NAME calc_tests COMMAND calc_tests)
+    add_test(NAME help_test COMMAND calc --help)
+    set_tests_properties(help_test PROPERTIES PASS_REGULAR_EXPRESSION "Usage:")
 endif()
